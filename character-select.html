@@ -1,38 +1,132 @@
 <!doctype html>
-<html lang="en" class="character-select-page">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Select Your Character</title>
+  <meta name="description" content="Pick your Overwatch role, fill in both teams, and get hero recommendations.">
+  <title>Team builder | Overwatch Counter Swap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Order matters: data first, then the code that uses it. -->
+  <script src="hero-data.js" defer></script>
+  <script src="strategy-data.js" defer></script>
+  <script src="recommendations.js" defer></script>
+  <script src="hero-store.js" defer></script>
+  <script src="lineup.js" defer></script>
   <script src="character-select.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>Select Your Character</h1>
-    <img class="select-page-logo" src="Images/overwatch--v1.webp" alt="Overwatch logo">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◈</span> COUNTER<span>SWAP</span></a>
+    <nav aria-label="Main">
+      <a href="character-select.html" aria-current="page">Team builder</a>
+      <a href="heroes.html">Hero guide</a>
+    </nav>
   </header>
-  <main>
-    <label class="character-select" for="character-choice">
-      <span>Choose a hero to see their role and matchup tip</span>
-      <select id="character-choice">
-        <option value="">Choose a character</option>
-        <option>D.Va</option>
-        <option>Genji</option>
-        <option>Mercy</option>
-        <option>Reinhardt</option>
-        <option>Tracer</option>
-        <option>Winston</option>
-      </select>
-    </label>
-    <div class="character-box" id="character-preview" aria-live="polite">
-      Choose a hero to see their role and matchup tip
+
+  <main id="main">
+    <div class="page-title">
+      <div>
+        <h1>Build a better <em>lineup.</em></h1>
+        <p>Fill in what you know and compare picks for your spot.</p>
+      </div>
+      <a class="text-link" href="heroes.html">Need to learn a hero? ↗</a>
     </div>
+
+    <div class="data-bar">
+      <span id="data-status" role="status">Loading hero data…</span>
+      <button id="refresh-data" class="subtle" type="button">Refresh hero data</button>
+    </div>
+
+    <section class="setup panel" aria-label="Match settings">
+      <label>Format
+        <select id="format">
+          <option value="5-role">5v5 · Role queue (1 / 2 / 2)</option>
+          <option value="6-role">6v6 · Role queue (2 / 2 / 2)</option>
+          <option value="5-open">5v5 · Open queue</option>
+        </select>
+      </label>
+      <label>Your role
+        <select id="player-role">
+          <option value="tank">Tank</option>
+          <option value="damage" selected>Damage</option>
+          <option value="support">Support</option>
+          <option value="all">Any role · Open queue only</option>
+        </select>
+      </label>
+      <label>Current hero <span class="optional">(optional)</span>
+        <select id="current-hero"><option value="">Not selected</option></select>
+      </label>
+      <div class="setup-actions">
+        <button id="share" class="button secondary" type="button">Copy lineup link</button>
+        <button id="reset" class="subtle" type="button">Clear lineup</button>
+      </div>
+    </section>
+
+    <p id="message" class="feedback" role="status"></p>
+
+    <div class="team-grid">
+      <section class="panel team ally">
+        <div class="section-top">
+          <h2>Your team</h2>
+          <span id="ally-count" class="count"></span>
+        </div>
+        <p class="muted">Your spot is saved for you. Add your other teammates.</p>
+        <div id="ally-slots" class="slots"></div>
+      </section>
+
+      <section class="panel team enemy">
+        <div class="section-top">
+          <h2>Enemy team</h2>
+          <span id="enemy-count" class="count"></span>
+        </div>
+        <p class="muted">Leave slots empty if you don't know them yet. Mirror picks are fine.</p>
+        <div id="enemy-slots" class="slots"></div>
+      </section>
+    </div>
+
+    <section class="recommendation-section" aria-labelledby="recommendation-heading">
+      <div class="section-top">
+        <h2 id="recommendation-heading">Recommended picks</h2>
+        <span class="tag">STRATEGY FIT / NOT WIN RATE</span>
+      </div>
+      <p id="recommendation-note" class="muted"></p>
+      <div id="composition-notes"></div>
+      <div id="current-comparison"></div>
+      <div id="recommendations" aria-live="polite"></div>
+    </section>
+
+    <details class="method panel">
+      <summary>How are the picks scored?</summary>
+      <p>
+        Every hero gets points for playing well with your teammates and for having tools against the enemy team,
+        and loses points when an enemy is good against them. I wrote specific rules for well-known pairs
+        (like Ana + Genji), and those count more than the general ones. The score is just a total of those points,
+        not a percentage or a win rate.
+      </p>
+      <p>
+        Empty slots are ignored. Heroes already on your team are skipped, but you can mirror an enemy.
+        Maps, rank, perks, and how well people actually play aren't part of it.
+      </p>
+      <p>
+        Hero stats and abilities come from <a href="https://overfast-api.tekrop.fr/">OverFast</a>, which pulls them
+        from Blizzard's hero pages. Check the <a href="https://overwatch.blizzard.com/en-us/news/patch-notes/">patch notes</a>
+        for recent balance changes.
+      </p>
+    </details>
+
+    <noscript><p class="notice">Turn on JavaScript to use the team builder.</p></noscript>
   </main>
-  <footer>
-    <a class="hero-guide-link" href="heroes.html">View the hero guide</a>
-    <br>
-    <a class="back-link" href="index.html">Back</a>
+
+  <footer class="site-footer">
+    <span>Made by Dante Twyman</span>
+    <span>Unofficial Overwatch fan project.</span>
+    <a href="heroes.html">Browse all heroes ↗</a>
   </footer>
 </body>
 </html>

@@ -3,23 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Semester Project</title>
+  <meta name="description" content="Build an Overwatch team, compare hero picks, and learn every hero's kit.">
+  <title>Overwatch Counter Swap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="home-page">
-  <div class="home-frame">
-    <header>
-      <h1>Overwatch Counter swap</h1>
-    </header>
-    <main>
-      <p>Welcome to the Overwatch Counter swap Menu</p>
-      <img class="home-art" src="Images/250px-Overwatch_cover_art.jpg_utm_source=en.wikipedia.webp" alt="Overwatch cover artwork featuring Tracer">
-      <a class="start-link" href="character-select.html">Start</a>
-      <p><a class="hero-guide-link" href="heroes.html">Browse the hero guide</a></p>
-    </main>
-  </div>
-  <footer>
-    <p>Dante Twyman.</p>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◈</span> COUNTER<span>SWAP</span></a>
+    <nav aria-label="Main">
+      <a href="character-select.html">Team builder</a>
+      <a href="heroes.html">Hero guide</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="home-hero">
+      <div class="hero-heading">
+        <h1>The next fight<br>starts with<br><em>the right pick.</em></h1>
+        <p class="lede">Put in your team and the enemy team, and see which hero fits best.</p>
+        <div class="actions">
+          <a class="button primary" href="character-select.html">Build your team <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="heroes.html">See all heroes</a>
+        </div>
+        <p class="fine">Free fan project · No account needed</p>
+      </div>
+
+      <div class="hero-visual">
+        <span class="visual-label">HERO SPOTLIGHT / TRACER</span>
+        <img src="Images/overwatch-cover.webp" alt="Tracer from the Overwatch cover art">
+        <div class="visual-caption">
+          <span class="tag">DAMAGE</span>
+          <strong>Make your next move count.</strong>
+          <span>Timing. Teamwork. A better angle.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-grid" aria-label="How it works">
+      <article>
+        <h2>Fill in both teams.</h2>
+        <p>Add the teammates and enemies you know about, then pick your role.</p>
+      </article>
+      <article>
+        <h2>See why a pick works.</h2>
+        <p>Every suggestion tells you who it plays well with and what to watch out for.</p>
+      </article>
+      <article>
+        <h2>Learn the kit.</h2>
+        <p>Look up any hero's health, abilities, perks, and tips on how to play them.</p>
+      </article>
+    </section>
+
+    <aside class="notice">
+      <strong>Just a guide.</strong> The picks come from matchup rules I wrote, not real win rates.
+      Maps, aim, and teamwork still matter more. Stadium mode isn't included.
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <span>Made by Dante Twyman</span>
+    <span>Unofficial fan project. Overwatch and its art belong to Blizzard Entertainment.</span>
+    <a href="https://overwatch.blizzard.com/en-us/news/patch-notes/">Official patch notes ↗</a>
   </footer>
 </body>
 </html>
